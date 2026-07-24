@@ -1,0 +1,7 @@
+Process Creation: We use fork() to spawn dedicated child processes, keeping the heavy workload separated from the main server process.
+
+Monitoring: Using waitpid() with the WNOHANG flag enables non-blocking checks. This allows the parent process to monitor the child's execution time against a set limit.
+
+Signal Handling: When a child process exceeds its time limit, the parent intervenes by issuing a SIGKILL signal to terminate the hung process.
+
+Zombie Prevention: Terminated processes become "zombies" until their exit status is read. A final, blocking waitpid() is executed to reap the child and keep the process table clean.
