@@ -1,0 +1,4 @@
+md5sum: Hashes actual file contents to find exact duplicates, which is much more reliable than just checking filenames.declare 
+-A: Uses associative arrays for instant $O(1)$ memory lookups, making the script run significantly faster.
+>: Overwrites the report file completely so data from previous runs doesn't pile up.
+2>>: Appends errors to a separate log, keeping your terminal screen clean while saving issues for debugging later.
