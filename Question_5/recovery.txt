@@ -1,0 +1,11 @@
+Different vi recovery mechanisms tool:
+
+Swap Files: Created the moment editing begins, these periodically save unsaved buffer modifications to the disk and are the best defense against unexpected system crashes.
+
+Undo History: Tracks active session changes to easily revert mistakes, and can be configured as "persistent" to survive closing the file.
+
+Registers: Serve as an internal clipboard system for cut, copied, or deleted text chunks, allowing users to recall accidentally removed paragraphs.
+
+Backup Files: Keep a duplicate of the file's state from the absolute last time it was manually saved, providing a safety net against bad overwrites.
+
+Auto-Recovery: The built in feature that triggers after a crash to pull data from the swap file with minimal effort.
