@@ -1,0 +1,14 @@
+Program logic and design
+System Design: To achieve an efficient and secure low level database, the file must utilize fixed length records. If records are variable length, targeted in place updates become impossible without rewriting the entire file.
+
+open(): Initializes access to the file. We use O_RDWR to allow both reading and writing capabilities, and apply 0600 permissions so that strictly the file owner has access.
+
+write(): Takes the binary structure of an employee record from memory and saves it directly to the disk block.
+
+lseek(): This is the key to fast data retrieval and modification. Instead of reading a file line by line, lseek() jumps the file cursor directly to a specific byte offset.
+
+read(): After the cursor is placed by lseek(), this function extracts only that specific targeted record into memory, ignoring the rest of the data.
+
+Updating Logic: To modify a specific entry, calculate its exact byte location, jump to it using lseek(), and execute write() to overwrite the old fixed-length data block with the new one.
+
+close(): Safely flushes the memory buffers and returns the file descriptor to the operating system.
